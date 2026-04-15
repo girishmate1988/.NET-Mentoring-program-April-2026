@@ -1,7 +1,20 @@
+using BaseIntroductionHomeTask1.Data;
+using Fluent.Infrastructure.FluentModel;
+using 3;
+using Microsoft.EntityFrameworkCore.SqlServer;
+using System.Configuration;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+// Retrieve connection string from appsettings.json
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+// Register DbContext with the DI container
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
